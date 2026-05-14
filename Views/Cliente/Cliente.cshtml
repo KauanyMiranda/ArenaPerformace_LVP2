@@ -1,0 +1,146 @@
+﻿@model List<ArenaPerformance.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Relatório de Clientes";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+    }
+
+    .container-relatorio {
+        width: 90%;
+        max-width: 1100px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .form-busca {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .form-busca input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .form-busca button {
+        padding: 12px 20px;
+        border: none;
+        background-color: #2563eb;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .form-busca button:hover {
+        background-color: #1d4ed8;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    thead {
+        background-color: #2563eb;
+        color: white;
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f9fafb;
+    }
+
+    tbody tr:hover {
+        background-color: #eef2ff;
+        transition: 0.2s;
+    }
+
+    .valor {
+        font-weight: bold;
+        color: #16a34a;
+    }
+
+    .sem-resultados {
+        text-align: center;
+        padding: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="container-relatorio">
+
+    <h2>Relatório de Clientes</h2>
+
+    <form method="get" class="form-busca">
+        <input type="text"
+               name="nomeCliente"
+               placeholder="Digite o nome do cliente..."
+               value="@ViewBag.NomeCliente" />
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Cidade</th>
+            <th>Total Gasto</th>
+            <th>Pedidos</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        @if (Model.Count > 0)
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nome</td>
+                    <td>@item.Cidade</td>
+                    <td class="valor">
+                        @item.Valor.ToString("C")
+                    </td>
+                    <td>@item.Quantidade</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="sem-resultados">
+                    Nenhum cliente encontrado.
+                </td>
+            </tr>
+        }
+
+        </tbody>
+    </table>
+
+</div>
